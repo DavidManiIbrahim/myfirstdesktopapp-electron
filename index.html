@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My First Desktop App</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f4f7fb;
+        --muted: #98a8bd;
+        --panel: rgba(17, 29, 48, 0.78);
+        --line: rgba(157, 181, 210, 0.2);
+        --cyan: #62e6e1;
+        --blue: #5b8cff;
+        --orange: #ffb454;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        color: var(--ink);
+        background: #09111f;
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        opacity: 0.38;
+        background-image: linear-gradient(rgba(98, 230, 225, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(98, 230, 225, 0.07) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mask-image: linear-gradient(to bottom, black, transparent 80%);
+      }
+
+      main {
+        position: relative;
+        width: min(880px, calc(100% - 40px));
+        padding: clamp(32px, 7vw, 72px);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(24, 42, 67, 0.92), var(--panel));
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+        animation: arrive 700ms ease-out both;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--cyan);
+        font: 700 0.75rem/1.2 Consolas, monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .content { max-width: 515px; }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2.8rem, 7vw, 5.6rem);
+        font-weight: 400;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+
+      h1 span { color: var(--orange); }
+
+      .intro {
+        margin: 28px 0 32px;
+        color: var(--muted);
+        font: 1.05rem/1.7 Consolas, monospace;
+      }
+
+      button {
+        border: 0;
+        border-radius: 4px;
+        padding: 14px 20px;
+        color: #09111f;
+        background: var(--cyan);
+        font: 700 0.8rem Consolas, monospace;
+        cursor: pointer;
+        transition: transform 180ms ease, background 180ms ease;
+      }
+
+      button:hover { transform: translateY(-2px); background: #b6ffed; }
+      button:active { transform: translateY(0); }
+
+      .status {
+        margin: 26px 0 0;
+        color: var(--muted);
+        font: 0.75rem Consolas, monospace;
+      }
+
+      .status strong { color: var(--cyan); font-weight: 400; }
+
+      .logo {
+        position: absolute;
+        top: 50%;
+        right: clamp(28px, 8vw, 92px);
+        width: clamp(150px, 25vw, 230px);
+        aspect-ratio: 1;
+        transform: translateY(-50%);
+        animation: float 5s ease-in-out infinite;
+      }
+
+      .orbit, .orbit::after {
+        position: absolute;
+        inset: 12%;
+        border: 3px solid var(--blue);
+        border-radius: 50%;
+        transform: rotate(60deg) scaleY(0.46);
+        box-shadow: 0 0 22px rgba(91, 140, 255, 0.25);
+      }
+
+      .orbit { animation: spin 8s linear infinite; }
+      .orbit::after { content: ''; inset: -3px; transform: rotate(60deg); border-color: var(--cyan); }
+      .orbit:nth-child(2) { transform: rotate(120deg) scaleY(0.46); border-color: var(--cyan); animation-direction: reverse; }
+      .orbit:nth-child(3) { transform: rotate(0deg) scaleY(0.46); border-color: var(--orange); }
+
+      .core {
+        position: absolute;
+        inset: 37%;
+        border-radius: 50%;
+        background: var(--orange);
+        box-shadow: 0 0 34px rgba(255, 180, 84, 0.65);
+      }
+
+      @keyframes spin { to { rotate: 360deg; } }
+      @keyframes float { 50% { translate: 0 -8px; } }
+      @keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+      @media (max-width: 650px) {
+        body { overflow: auto; padding: 20px 0; }
+        main { width: min(100% - 28px, 500px); padding: 34px 26px; }
+        .logo { position: relative; top: auto; right: auto; margin: 42px auto 0; transform: none; width: 150px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="content">
+        <p class="eyebrow">Electron / 001</p>
+        <h1>My first <span>desktop app.</span></h1>
+        <p class="intro">A small beginning built with web technology, running natively on your computer.</p>
+        <button id="launch-button" type="button">Launch the experience</button>
+        <p class="status">system status: <strong id="status">ready for takeoff</strong></p>
+      </div>
+
+      <div class="logo" aria-label="Rotating Electron logo" role="img">
+        <div class="orbit"></div>
+        <div class="orbit"></div>
+        <div class="orbit"></div>
+        <div class="core"></div>
+      </div>
+
+      <footer>
+        <p>Made with ❤️ by <a href="https://github.com/davidmaniibrahim" target="_blank" rel="noopener noreferrer">David Mani Ibrahim</a></p>
+      </footer>
+    </main>
+
+    <script>
+      const launchButton = document.getElementById('launch-button');
+      const status = document.getElementById('status');
+
+      launchButton.addEventListener('click', () => {
+        status.textContent = 'you just launched your first app';
+        launchButton.textContent = 'Running beautifully';
+      });
+    </script>
+  </body>
+</html>
